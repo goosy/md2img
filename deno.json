@@ -1,0 +1,27 @@
+{
+    "name": "@goosyjo/md2img",
+    "version": "0.0.1",
+    "exports": "./src/main.ts",
+    "tasks": {
+        "dev": "deno run --allow-all src/main.ts",
+        "dev:bundle": "deno run --allow-all dist/md2img.bundle.js",
+        "bundle": "deno bundle src/main.ts -o dist/md2img.bundle.js --external typescript",
+        "compile": "deno compile --allow-all --output dist/md2img src/main.ts",
+        "compile:windows": "deno compile --allow-all --target x86_64-pc-windows-msvc --output dist/md2img.exe src/main.ts",
+        "compile:mac": "deno compile --allow-all --target x86_64-apple-darwin --output dist/md2img-mac src/main.ts",
+        "compile:linux": "deno compile --allow-all --target x86_64-unknown-linux-gnu --output dist/md2img-linux src/main.ts",
+        "install": "deno install --allow-all --global --name md2img src/main.ts"
+    },
+    "imports": {
+        "@std/path": "jsr:@std/path@^1.0.0",
+        "@std/fs": "jsr:@std/fs@^1.0.0",
+        "marked": "npm:marked@^15.0.0",
+        "puppeteer": "npm:puppeteer@^24.0.0"
+    },
+    "compilerOptions": {
+        "strict": true,
+        "lib": [
+            "deno.window"
+        ]
+    }
+}

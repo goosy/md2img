@@ -1,0 +1,10 @@
+node_modules/
+vendor/
+dist/
+
+.env
+.env.*
+
+CLAUDE.md
+AGENTS.md
+deno.lock
